@@ -1,0 +1,18 @@
+---
+import { render } from 'astro:content';
+import Article from '../../layouts/Article.astro';
+import { formatDate, getAdrs } from '../../lib/content';
+
+export async function getStaticPaths() {
+  return (await getAdrs()).map((adr) => ({ params: { id: adr.id }, props: { adr } }));
+}
+
+const { adr } = Astro.props;
+const { number, title, description, date, status } = adr.data;
+const { Content } = await render(adr);
+---
+
+<Article title={`ADR ${number}: ${title}`} description={description}>
+  <Fragment slot="meta">{`${status}, ${formatDate(date)}`}</Fragment>
+  <Content />
+</Article>

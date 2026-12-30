@@ -1,0 +1,45 @@
+<script>
+  // Draws every ```mermaid block on the page. The library is only downloaded
+  // when a page has a diagram; without JavaScript the source text stays visible.
+  const blocks = [
+    ...document.querySelectorAll<HTMLElement>(
+      'pre[data-language="mermaid"], pre:has(> code.language-mermaid)',
+    ),
+  ];
+
+  if (blocks.length > 0) {
+    const { default: mermaid } = await import('mermaid');
+    const dark = window.matchMedia('(prefers-color-scheme: dark)');
+    const diagrams = blocks.map((block) => {
+      const figure = document.createElement('div');
+      figure.className = 'diagram';
+      figure.tabIndex = 0;
+      return { block, figure, source: block.textContent ?? '' };
+    });
+    let run = 0;
+
+    const draw = async () => {
+      const current = ++run;
+      mermaid.initialize({ startOnLoad: false, theme: dark.matches ? 'dark' : 'neutral' });
+      for (const [i, { block, figure, source }] of diagrams.entries()) {
+        try {
+          const { svg } = await mermaid.render(`diagram-${current}-${i}`, source);
+          if (current !== run) return;
+          figure.innerHTML = svg;
+          const el = figure.querySelector('svg')!;
+          // Shrink to fit a phone, but stop at 70% so labels stay readable, then scroll.
+          const width = el.viewBox.baseVal.width;
+          el.style.width = '100%';
+          el.style.maxWidth = `${width}px`;
+          el.style.minWidth = `${width * 0.7}px`;
+          if (block.isConnected) block.replaceWith(figure);
+        } catch (error) {
+          console.error('Could not draw a Mermaid diagram', error);
+        }
+      }
+    };
+
+    await draw();
+    dark.addEventListener('change', draw);
+  }
+</script>

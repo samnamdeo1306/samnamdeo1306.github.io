@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.astro/
+.env*
+.DS_Store
+.idea/
+.vscode/
+
+# Unpublished writing stays on this machine
+src/content/**/draft-*

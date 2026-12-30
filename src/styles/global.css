@@ -1,0 +1,196 @@
+:root {
+  color-scheme: light dark;
+  --bg: #fff;
+  --text: #1d2521;
+  --muted: #5a665f;
+  --line: #d9e0dc;
+  --panel: #f5f7f6;
+  --accent: #17694a;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #131715;
+    --text: #e4e9e6;
+    --muted: #9ba8a1;
+    --line: #313934;
+    --panel: #1b211e;
+    --accent: #7fd1ab;
+  }
+
+  .astro-code,
+  .astro-code span {
+    color: var(--shiki-dark) !important;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 0 1rem 4rem;
+  background: var(--bg);
+  color: var(--text);
+  font: 1.0625rem/1.65 system-ui, sans-serif;
+  overflow-wrap: break-word;
+}
+
+a {
+  color: var(--accent);
+  text-underline-offset: 0.2em;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.skip {
+  position: absolute;
+  left: -999px;
+}
+
+.skip:focus {
+  left: 1rem;
+  top: 0.5rem;
+  background: var(--bg);
+}
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 1.5rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+header a {
+  display: inline-block;
+  padding: 0.5rem 0;
+  color: var(--text);
+  text-decoration: none;
+}
+
+header a:hover {
+  color: var(--accent);
+}
+
+nav {
+  display: flex;
+  gap: 1.25rem;
+}
+
+.name {
+  font-weight: 650;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+h1 {
+  margin: 2.5rem 0 1rem;
+  font-size: clamp(1.75rem, 6vw, 2.25rem);
+}
+
+h2 {
+  margin: 2.5rem 0 0.75rem;
+  font-size: 1.4rem;
+}
+
+h3 {
+  margin: 2rem 0 0.5rem;
+  font-size: 1.15rem;
+}
+
+.meta {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.entries {
+  padding: 0;
+  list-style: none;
+}
+
+.entries li {
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.entries a {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.entries p {
+  margin: 0.25rem 0 0;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+code {
+  font: 0.9em/1.55 ui-monospace, 'Cascadia Code', Consolas, monospace;
+}
+
+:not(pre) > code {
+  padding: 0.1em 0.3em;
+  border-radius: 4px;
+  background: var(--panel);
+}
+
+pre,
+.diagram {
+  margin: 1.5rem 0;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel) !important;
+  overflow-x: auto;
+}
+
+.diagram {
+  padding: 0.75rem 0.25rem;
+}
+
+.diagram svg {
+  display: block;
+  height: auto;
+  margin: 0 auto;
+}
+
+/* Wide tables scroll inside themselves, so the page never scrolls sideways. */
+table {
+  display: block;
+  margin: 1.5rem 0;
+  border-collapse: collapse;
+  overflow-x: auto;
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+th,
+td {
+  min-width: 7rem;
+  padding: 0.6rem 0.75rem;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+blockquote {
+  margin: 1.5rem 0;
+  padding-left: 1rem;
+  border-left: 3px solid var(--line);
+  color: var(--muted);
+}

@@ -1,0 +1,23 @@
+---
+import Base from '../../layouts/Base.astro';
+import { formatDate, getAdrs } from '../../lib/content';
+
+const adrs = await getAdrs();
+---
+
+<Base title="Decisions" description="Architecture decision records from the apps I build.">
+  <h1>Architecture decisions</h1>
+  <p>Each record covers the context, the choice, and what it cost.</p>
+  {adrs.length === 0 && <p class="meta">The first record is on its way.</p>}
+  <ul class="entries">
+    {
+      adrs.map((adr) => (
+        <li>
+          <a href={`/adrs/${adr.id}/`}>{`ADR ${adr.data.number}: ${adr.data.title}`}</a>
+          <p>{adr.data.description}</p>
+          <p class="meta">{`${adr.data.status}, ${formatDate(adr.data.date)}`}</p>
+        </li>
+      ))
+    }
+  </ul>
+</Base>

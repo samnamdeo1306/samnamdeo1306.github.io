@@ -1,0 +1,20 @@
+---
+import Base from './Base.astro';
+import Mermaid from '../components/Mermaid.astro';
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+---
+
+<Base title={title} description={description}>
+  <article>
+    <h1>{title}</h1>
+    <p class="meta"><slot name="meta" /></p>
+    <slot />
+  </article>
+  <Mermaid />
+</Base>

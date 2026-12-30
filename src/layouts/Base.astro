@@ -1,0 +1,41 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const siteName = 'Sameer Namdeo';
+const { title, description = 'Notes and architecture decisions on Android engineering.' } =
+  Astro.props;
+const pageTitle = title ? `${title} | ${siteName}` : siteName;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content={description} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>{pageTitle}</title>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <a class="name" href="/">{siteName}</a>
+      <nav aria-label="Main">
+        <a href="/posts/">Posts</a>
+        <a href="/adrs/">Decisions</a>
+        <a href="https://github.com/samnamdeo1306">GitHub</a>
+      </nav>
+    </header>
+    <main id="main"><slot /></main>
+  </body>
+</html>

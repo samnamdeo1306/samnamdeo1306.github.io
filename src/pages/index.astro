@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import { formatDate, getPosts } from '../lib/content';
+
+const posts = (await getPosts()).slice(0, 5);
+---
+
+<Base>
+  <h1>Android engineering, from first principles</h1>
+  <p>
+    I'm Sameer, an Android engineer. This is where I publish technical posts and the
+    architecture decisions behind the apps I build.
+  </p>
+
+  <h2>Latest posts</h2>
+  {posts.length === 0 && <p class="meta">The first post is on its way.</p>}
+  <ul class="entries">
+    {
+      posts.map((post) => (
+        <li>
+          <a href={`/posts/${post.id}/`}>{post.data.title}</a>
+          <p class="meta">{formatDate(post.data.date)}</p>
+        </li>
+      ))
+    }
+  </ul>
+</Base>
