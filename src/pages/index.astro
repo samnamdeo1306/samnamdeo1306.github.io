@@ -1,6 +1,7 @@
 ---
+import PostList from '../components/PostList.astro';
 import Base from '../layouts/Base.astro';
-import { formatDate, getPosts } from '../lib/content';
+import { getPosts } from '../lib/content';
 
 const posts = (await getPosts()).slice(0, 5);
 ---
@@ -8,26 +9,12 @@ const posts = (await getPosts()).slice(0, 5);
 <Base>
   <h1>Android engineering, from first principles</h1>
   <p>
-    I'm Sameer, an Android engineer with 14+ years building consumer apps and platform
-    frameworks at Microsoft and Samsung. Most recently I led the design of the shared Copilot
-    modules for Word, Excel and PowerPoint on Android. Accessibility runs through my work, from
-    Samsung's Universal Switch to Microsoft's Seeing AI app.
-  </p>
-  <p>
-    Here I write about how Android works under the hood, and record the architecture decisions
-    behind the apps I build.
+    I'm Sameer, an Android engineer with 14+ years at Microsoft and Samsung. I write about how
+    Android works under the hood, and the decisions behind the apps I build.{' '}
+    <a href="/about/">More about me</a>
   </p>
 
   <h2>Latest posts</h2>
-  {posts.length === 0 && <p class="meta">The first post is on its way.</p>}
-  <ul class="entries">
-    {
-      posts.map((post) => (
-        <li>
-          <a href={`/posts/${post.id}/`}>{post.data.title}</a>
-          <p class="meta">{formatDate(post.data.date)}</p>
-        </li>
-      ))
-    }
-  </ul>
+  <PostList posts={posts} />
+  <p><a href="/posts/">All posts</a></p>
 </Base>

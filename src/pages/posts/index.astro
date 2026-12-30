@@ -1,22 +1,12 @@
 ---
+import PostList from '../../components/PostList.astro';
 import Base from '../../layouts/Base.astro';
-import { formatDate, getPosts } from '../../lib/content';
+import { getPosts } from '../../lib/content';
 
 const posts = await getPosts();
 ---
 
 <Base title="Posts" description="Technical posts on Android engineering.">
   <h1>Posts</h1>
-  {posts.length === 0 && <p class="meta">The first post is on its way.</p>}
-  <ul class="entries">
-    {
-      posts.map((post) => (
-        <li>
-          <a href={`/posts/${post.id}/`}>{post.data.title}</a>
-          <p>{post.data.description}</p>
-          <p class="meta">{formatDate(post.data.date)}</p>
-        </li>
-      ))
-    }
-  </ul>
+  <PostList posts={posts} />
 </Base>
