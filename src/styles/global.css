@@ -426,24 +426,6 @@ ul.entries,
   margin-block: 2rem 0.5rem;
 }
 
-footer.band {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem 2rem;
-  padding-block: 1.75rem;
-}
-
-.deep + footer,
-main:has(> .deep:last-child) + footer {
-  border-top: 1px solid #ffffff2e;
-}
-
-footer p {
-  margin: 0;
-}
-
 @media (max-width: 48rem) {
   .hero,
   .posts li:not(.cover li),

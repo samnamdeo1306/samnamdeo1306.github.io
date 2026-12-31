@@ -50,12 +50,5 @@ const isCurrent = (href: string) => (Astro.url.pathname.startsWith(href) ? 'page
       </nav>
     </header>
     <main id="main"><slot /></main>
-    <footer class="band deep">
-      <p><b>{site.name}</b> is written by {site.owner}, an Android engineer.</p>
-      <nav aria-label="Footer">
-        {links.map(([href, label]) => <a href={href}>{label}</a>)}
-        <a href={site.github}>GitHub</a>
-      </nav>
-    </footer>
   </body>
 </html>
