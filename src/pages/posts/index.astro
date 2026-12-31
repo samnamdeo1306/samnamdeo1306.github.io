@@ -7,6 +7,9 @@ const posts = await getPosts();
 ---
 
 <Base title="Posts" description="Technical posts on Android engineering.">
-  <h1>Posts</h1>
-  <PostList posts={posts} />
+  <div class="band field title">
+    <h1>Posts</h1>
+    <p class="lead">How Android works under the hood, one question at a time.</p>
+  </div>
+  <div class="band"><PostList posts={posts} /></div>
 </Base>

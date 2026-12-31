@@ -6,8 +6,11 @@ const adrs = await getAdrs();
 ---
 
 <Base title="Decisions" description="Architecture decision records from the apps I build.">
-  <h1>Architecture decisions</h1>
-  <p>Each record covers the context, the choice, and what it cost.</p>
+  <div class="band field title">
+    <h1>Architecture decisions</h1>
+    <p class="lead">Each record covers the context, the choice, and what it cost.</p>
+  </div>
+  <div class="band">
   {adrs.length === 0 && <p class="meta">The first record is on its way.</p>}
   <ul class="entries">
     {
@@ -20,4 +23,5 @@ const adrs = await getAdrs();
       ))
     }
   </ul>
+  </div>
 </Base>

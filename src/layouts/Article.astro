@@ -12,9 +12,14 @@ const { title, description } = Astro.props;
 
 <Base title={title} description={description}>
   <article>
-    <h1>{title}</h1>
-    <p class="meta"><slot name="meta" /></p>
-    <slot />
+    <div class="band field title">
+      <h1>{title}</h1>
+      <p class="lead">{description}</p>
+      <p class="meta"><slot name="meta" /></p>
+    </div>
+    <div class="band prose">
+      <slot />
+    </div>
   </article>
   <Mermaid />
 </Base>

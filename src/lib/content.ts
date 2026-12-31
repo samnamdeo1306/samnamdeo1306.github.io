@@ -13,3 +13,6 @@ export const formatDate = (date: Date) =>
     year: 'numeric',
     timeZone: 'UTC',
   });
+
+export const readingTime = (markdown = '') =>
+  `${Math.max(1, Math.round(markdown.split(/\s+/).length / 220))} min read`;

@@ -6,13 +6,18 @@ import Base from '../layouts/Base.astro';
   title="About"
   description="Sameer Namdeo is an Android engineer with 14+ years at Microsoft and Samsung."
 >
-  <h1>About me</h1>
-  <p>
+  <div class="band field title">
+    <h1>About me</h1>
+    <p class="lead">
     I'm Sameer Namdeo, an Android engineer with 14+ years building consumer apps and platform
     frameworks, from the Android Framework and system services to user-facing apps.
   </p>
+  </div>
+  <div class="band about">
 
+  <section>
   <h2>Microsoft, 2022 to 2026</h2>
+  <div>
   <p>
     Most recently I was a Senior Software Engineer at Microsoft, where I led the design of the
     shared Copilot modules for Word, Excel and PowerPoint on Android, built with Kotlin and
@@ -24,7 +29,11 @@ import Base from '../layouts/Base.astro';
     findings, and a person approves the result before anything is posted.
   </p>
 
+  </div>
+  </section>
+  <section>
   <h2>Samsung, 2012 to 2022</h2>
+  <div>
   <p>
     I joined Samsung as a Software Engineer and left as a Senior Chief Engineer, after five
     promotions. I designed features for the Bixby client, led a federated learning framework for
@@ -32,7 +41,11 @@ import Base from '../layouts/Base.astro';
     Excellence Award and a Samsung Citizen Award.
   </p>
 
+  </div>
+  </section>
+  <section>
   <h2>Accessibility</h2>
+  <div>
   <p>Much of my work has been on making Android usable for more people. At Samsung I:</p>
   <ul>
     <li>built Universal Switch, which lets someone operate a phone with a single switch</li>
@@ -43,7 +56,11 @@ import Base from '../layouts/Base.astro';
     </li>
   </ul>
 
+  </div>
+  </section>
+  <section>
   <h2>Paper and patent application</h2>
+  <div>
   <ul>
     <li>
       <a href="https://ieeexplore.ieee.org/document/7026294">Matrix Scan: A Switch-Aided Screen
@@ -56,4 +73,7 @@ import Base from '../layouts/Base.astro';
       published in 2022
     </li>
   </ul>
+  </div>
+  </section>
+  </div>
 </Base>

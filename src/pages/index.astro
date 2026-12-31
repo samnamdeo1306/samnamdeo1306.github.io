@@ -1,20 +1,66 @@
 ---
+import Layers from '../components/Layers.astro';
 import PostList from '../components/PostList.astro';
 import Base from '../layouts/Base.astro';
 import { getPosts } from '../lib/content';
+import { site } from '../lib/site';
 
 const posts = (await getPosts()).slice(0, 5);
 ---
 
 <Base>
-  <h1>Android engineering, from first principles</h1>
-  <p>
-    I'm Sameer, an Android engineer with 14+ years at Microsoft and Samsung. I write about how
-    Android works under the hood, and the decisions behind the apps I build.{' '}
-    <a href="/about/">More about me</a>
-  </p>
+  <section class="band field hero">
+    <div>
+      <h1>{site.tagline}</h1>
+      <p class="lead">
+        I'm Sameer Namdeo. For 14+ years I've built Android software at Samsung and Microsoft, from
+        the accessibility framework to Copilot in Word, Excel and PowerPoint. Here I take the
+        platform apart, and explain the decisions behind the apps I build.
+      </p>
+      <p class="actions">
+        {posts[0] && <a class="button" href={`/posts/${posts[0].id}/`}>Read the latest post</a>}
+        <a href="/about/">More about me</a>
+      </p>
+    </div>
+    <Layers />
+  </section>
 
-  <h2>Latest posts</h2>
-  <PostList posts={posts} />
-  <p><a href="/posts/">All posts</a></p>
+  <section class="band">
+    <div class="heading">
+      <h2>Latest posts</h2>
+      <a href="/posts/">All posts</a>
+    </div>
+    <PostList posts={posts} />
+  </section>
+
+  <section class="band deep">
+    <h2>What I've worked on</h2>
+    <ul class="work">
+      <li>
+        <h3>Copilot on Android</h3>
+        <p>
+          Led the design of the shared Copilot modules for Word, Excel and PowerPoint, built with
+          Kotlin and Jetpack Compose.
+        </p>
+        <p class="meta">Microsoft, 2022 to 2026</p>
+      </li>
+      <li>
+        <h3>Seeing AI</h3>
+        <p>
+          Led the design and development of the Android app for blind and low-vision people,
+          including support for a headset and smart glasses.
+        </p>
+        <p class="meta">Microsoft, 2022 to 2026</p>
+      </li>
+      <li>
+        <h3>Universal Switch</h3>
+        <p>
+          Built the Samsung feature that lets someone operate a phone with a single switch, and
+          co-authored a paper on switch-aided scanning.
+        </p>
+        <p class="meta">Samsung, 2012 to 2022</p>
+      </li>
+    </ul>
+    <p><a href="/about/">The full story</a></p>
+  </section>
 </Base>

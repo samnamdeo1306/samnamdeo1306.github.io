@@ -1,6 +1,7 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-import { formatDate } from '../lib/content';
+import Cover from './Cover.astro';
+import { formatDate, readingTime } from '../lib/content';
 
 interface Props {
   posts: CollectionEntry<'posts'>[];
@@ -10,13 +11,20 @@ const { posts } = Astro.props;
 ---
 
 {posts.length === 0 && <p class="meta">The first post is on its way.</p>}
-<ul class="entries">
+<ul class="posts">
   {
     posts.map((post) => (
       <li>
-        <a href={`/posts/${post.id}/`}>{post.data.title}</a>
-        <p>{post.data.description}</p>
-        <p class="meta">{formatDate(post.data.date)}</p>
+        <Cover cover={post.data.cover} />
+        <div>
+          <h3>
+            <a href={`/posts/${post.id}/`}>{post.data.title}</a>
+          </h3>
+          <p>{post.data.description}</p>
+          <p class="meta">
+            {formatDate(post.data.date)} · {readingTime(post.body)}
+          </p>
+        </div>
       </li>
     ))
   }

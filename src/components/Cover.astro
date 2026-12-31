@@ -1,0 +1,37 @@
+---
+interface Props {
+  cover?: 'survival';
+}
+const { cover } = Astro.props;
+// From the first post's demo: every counter starts at 5, then the process is killed.
+const counters = [
+  { holder: 'remember', after: 0 },
+  { holder: 'ViewModel', after: 0 },
+  { holder: 'rememberSaveable', after: 5 },
+  { holder: 'SavedStateHandle', after: 5 },
+];
+---
+
+{
+  cover === 'survival' ? (
+    <div class="cover survival">
+      <p>After Android kills the process, a counter at 5 reads:</p>
+      <ul>
+        {counters.map(({ holder, after }) => (
+          <li class:list={{ kept: after > 0 }}>
+            <b>{after}</b>
+            <code>{holder}</code>
+          </li>
+        ))}
+      </ul>
+    </div>
+  ) : (
+    <div class="cover pattern" aria-hidden="true">
+      <svg viewBox="0 0 32 32">
+        <path d="M16 15.5 27 21 16 26.5 5 21Z" fill="var(--layer-3)" />
+        <path d="M16 10.5 27 16 16 21.5 5 16Z" fill="var(--layer-2)" />
+        <path d="M16 5.5 27 11 16 16.5 5 11Z" fill="var(--layer-1)" />
+      </svg>
+    </div>
+  )
+}

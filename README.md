@@ -25,6 +25,11 @@ date: 2026-01-31
 ---
 ```
 
+Each post gets a layered pattern on its card. To draw a picture for one, add it to
+`src/components/Cover.astro` and name it in the post's `cover` field.
+
+The site's name and tagline live in `src/lib/site.ts`.
+
 Decision records go in `src/content/adrs/` and also need a `number` and a `status`
 (`Proposed`, `Accepted` or `Superseded`).
 

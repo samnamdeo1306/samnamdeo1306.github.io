@@ -12,6 +12,8 @@ const posts = defineCollection({
     description: z.string(),
     date: z.coerce.date(),
     updated: z.coerce.date().optional(),
+    // Picture on the post's card. Leave it out to get the layers pattern.
+    cover: z.enum(['survival']).optional(),
   }),
 });
 

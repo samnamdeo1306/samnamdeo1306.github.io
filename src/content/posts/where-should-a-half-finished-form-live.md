@@ -2,6 +2,7 @@
 title: Where should a half-finished form live?
 description: Four places to keep a form draft when Android kills your process, and three questions to choose between them.
 date: 2026-12-30
+cover: survival
 ---
 
 Someone is halfway through a long form with three photos attached. They switch to another app to check a detail. Android needs memory and kills your process. When they come back, the form is empty.

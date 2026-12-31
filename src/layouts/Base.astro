@@ -1,16 +1,25 @@
 ---
+import '@fontsource-variable/gabarito';
+import '@fontsource-variable/figtree';
+import '@fontsource-variable/jetbrains-mono';
 import '../styles/global.css';
+import Mark from '../components/Mark.astro';
+import { site } from '../lib/site';
 
 interface Props {
   title?: string;
   description?: string;
 }
 
-const siteName = 'Sameer Namdeo';
-const { title, description = 'Notes and architecture decisions on Android engineering.' } =
-  Astro.props;
-const pageTitle = title ? `${title} | ${siteName}` : siteName;
+const { title, description = site.description } = Astro.props;
+const pageTitle = title ? `${title} | ${site.name}` : `${site.name}: Android engineering by ${site.owner}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
+const links = [
+  ['/posts/', 'Posts'],
+  ['/adrs/', 'Decisions'],
+  ['/about/', 'About'],
+];
+const isCurrent = (href: string) => (Astro.url.pathname.startsWith(href) ? 'page' : undefined);
 ---
 
 <!doctype html>
@@ -20,6 +29,8 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
     <meta name="description" content={description} />
+    <meta name="author" content={site.owner} />
+    <meta property="og:site_name" content={site.name} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <link rel="canonical" href={canonical} />
@@ -28,15 +39,23 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
-    <header>
-      <a class="name" href="/">{siteName}</a>
+    <header class="band field">
+      <a class="brand" href="/">
+        <Mark />
+        <span><b>{site.name}</b> <small>by {site.owner}</small></span>
+      </a>
       <nav aria-label="Main">
-        <a href="/posts/">Posts</a>
-        <a href="/adrs/">Decisions</a>
-        <a href="/about/">About</a>
-        <a href="https://github.com/samnamdeo1306">GitHub</a>
+        {links.map(([href, label]) => <a href={href} aria-current={isCurrent(href)}>{label}</a>)}
+        <a href={site.github}>GitHub</a>
       </nav>
     </header>
     <main id="main"><slot /></main>
+    <footer class="band deep">
+      <p><b>{site.name}</b> is written by {site.owner}, an Android engineer.</p>
+      <nav aria-label="Footer">
+        {links.map(([href, label]) => <a href={href}>{label}</a>)}
+        <a href={site.github}>GitHub</a>
+      </nav>
+    </footer>
   </body>
 </html>
