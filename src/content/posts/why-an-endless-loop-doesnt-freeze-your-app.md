@@ -1,7 +1,7 @@
 ---
 title: Why doesn’t an endless loop freeze your app?
 description: The main thread loops forever and stays responsive, yet two seconds of work in a click handler freezes it. The difference is who can wake the thread.
-date: 2027-01-01
+date: 2027-01-01T12:01:00Z
 ---
 
 A user taps a button, and its click handler takes two seconds. Scrolling stops, the screen stops updating, and more taps do nothing. We say the handler blocked the main thread.
